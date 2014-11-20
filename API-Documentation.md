@@ -74,12 +74,12 @@ $ curl 'https://example.com/api/v1'
 
 | Name  | Description  |
 | ------------ |---------------|
-| customers      | Registered customers |
-| customer | A single customer |
-| orders      | Orders, purchases everything related        |
-| order      | A single order with order lines and attributes     |
-| products | The webshop's products  |
-| product | A product  |
+| [customers](../customers) | Registered customers |
+| [customer](../customer)   | A single customer |
+| [orders](../orders)       | Orders, purchases everything related        |
+| [order](../order)         | A single order with order lines and attributes     |
+| [products](../products)   | The webshop's products  |
+| [product](../product)     | A product  |
 
 ## Pagination
 
