@@ -27,7 +27,7 @@ If a token needs to be regenerated, follow these steps:
 1. Delete the token from the `api_tokens` table.
 2. Visit `/admin/index.php?nr=103` and a newly generated token is displayed.
 
-![Image of admin panel](api/admin.png)
+![Image of admin panel](admin.png)
 
 ### Authentication
 
