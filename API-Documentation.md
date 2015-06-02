@@ -9,7 +9,7 @@ JSFiddle: http://jsfiddle.net/wy1tdfeb/21/
 
 ## Basics
 
-Requests need to be authenticated with a token, only GET requests are supported and everything is either JSON or JSONP.
+Requests need to be authenticated with a token, and everything is either JSON or JSONP.
 
 Blank fields are included as `null` instead of being omitted, except on pagination links.
 
@@ -36,8 +36,7 @@ The API supports Basic Authentication as defined in
 
 #### Basic Authentication
 
-provide the token as
-the username and provide a blank password or a password of `x-oauth-basic`. If
+Provide the token as the username and provide a blank password or a password of `x-oauth-basic`. If
 you're accessing the API via cURL, replace `<token>` with your OAuth token in
 the following command:
 
@@ -75,15 +74,12 @@ $ curl 'https://example.com/api/v1'
 | Name  | Description  |
 | ------------ |---------------|
 | [customers](../customers) | Registered customers |
-| [customer](../customer)   | A single customer |
 | [orders](../orders)       | Orders, purchases everything related        |
-| [order](../order)         | A single order with order lines and attributes     |
-| [products](../products)   | The webshop's products  |
-| [product](../product)     | A product  |
+| [products](../products)   | The webshop’s products  |
 
 ## Pagination
 
-Requests that return multiple items will be paginated to 100 items by
+Requests which return multiple items will be paginated to 100 items by
 default. You can specify further items with the `:limit` parameter.
 
 ```bash
@@ -115,7 +111,7 @@ Example request to `http://example.com/api/v1/orders/100/100` would return this 
 
 #### Additional information on paging links
 
-Pagination links includes `:offset` and `:limit` in every link, using the default values of `0` and `100` if the parameters aren't defined. They will also contain `:until`, `:since`, `:access_token` and `:callback` if defined in the request.
+Pagination links include `:offset` and `:limit` in every link, using the default values of `0` and `100` if the parameters aren't defined. They will also contain `:until`, `:since`, `:access_token` and `:callback` if defined in the request.
 Offset based pagination returns oldest items first. This ensures that data added after a pagination session begins won't be missed.
 Time based navigation is sorted by the `modified_on` timestamp, assuring that all data is up to date when the pagination session completes. Items may appear multiple times during a pagination session if modified.
 
@@ -158,8 +154,8 @@ Example request to `http://example.com/api/v1/orders/100/100/1415887613` would r
 
 ## HEAD requests
 
-A head request to root endpoints will return the custom header `X-Last-Modified` with a timestamp for when a table were last modified.
-For performance reasons it's recommended to ping HEAD requests instead of GET to know when data has been modified since last scan.
+A HEAD request to root endpoints will return the header `Last-Modified` with a timestamp for when a table was last modified.
+For performance reasons it is recommended to ping HEAD requests instead of GET to know when data has been modified since last scan.
 
 ```bash
 $ curl 'https://example.com/api/v1/orders/' -I
