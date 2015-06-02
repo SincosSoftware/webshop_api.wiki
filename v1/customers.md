@@ -1,21 +1,79 @@
-# The `/customers` endpoint
+# Customers API
 
-Retrieve a list of customers.
+## Table of contents
+- [Get all customers](#get-all-customers)
+- [Get one customer](#get-one-customer)
+- [Quick check for changes](#quick-check-for-changes)
 
-Arguments for pagination and/or time based pagination are available.
+Appendix: [Customer data set](#customer-data-set)
 
 
-## Arguments
+## Get all customers
+
+### Request
+
+Retrieve a list of customers by executing a GET request: `GET /api/v1/customers`.
+
+The following optional arguments are available:
 
 Name | Description | Type | Default
 ---- | ----------- | ---- | -------
-`limit` | The number of elements which are returned | `int` | `100`
+`limit` | The number of elements which shall be returned | `int` | `100`
 `offset` | The offset at which the returning array starts | `int` | `0`
-`since` | The earliest requested modified date | `int` | `null`
-`until` | The latest requested modified date | `int` | `null`
+`since` | The earliest requested modified date (Unix timestamp) | `int` | `null`
+`until` | The latest requested modified date (Unix timestamp) | `int` | `null`
+
+### Response
+
+The API responds with the status `200 OK` on success. The response body is a JSON object with an element `data`, which itself is an array of [customers](#customer-data-set):
+
+```
+{"data":
+    [
+        {<customer>},
+        …
+    ]
+}
+```
 
 
-## Fields
+## Get one customer
+
+### Request
+
+Retrieve one single customer by executing a GET request: `GET /api/v1/customers/<customer_id>`.
+
+### Response
+
+The response status code will be `200 OK` on success. The response body is a JSON object with an element `data`, which is an array with one element, namely a [customer](#customer-data-set):
+
+```
+{"data":
+    [
+        {<customer>}
+    ]
+}
+```
+
+If no customer exists to the given customer ID, a `404 Not Found` status is returned.
+
+
+## Quick check for changes
+
+### Request
+
+In order to make a quick check whether or not some database records have been updated recently, a HEAD request can be sent: `HEAD /api/v1/customers`.
+
+### Response
+
+The response header is identical to that returned by the [GET request](#get-all-customers), but the request body is omitted. This allows for a cheap check on the `Last-Modified` header field, in order to determine whether or not the data has been altered since the preceding check.
+
+
+# Appendix
+
+## Customer data set
+
+A customer data set consists of the following fields:
 
 Name | Description | Type
 ---- | ----------- | ----
@@ -41,6 +99,4 @@ Name | Description | Type
 `delivery_city` | The delivery address city | `string`
 `registration_date` | The customer’s registration date in format YYYY-MM-DD | `string`
 `active` | Whether or not the customer is active | `bool`
-`modified_on` | The timestamp when this user entry has been modified the last time | `string`
-
-
+`modified_on` | The timestamp (YYYY-MM-DD HH:MM:SS) when this user entry has been modified the last time | `string`
