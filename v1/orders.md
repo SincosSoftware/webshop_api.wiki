@@ -1,28 +1,188 @@
-# The `/orders` endpoint
+# Orders API
 
-Retrieve a list of orders.
+## Table of contents
+- [Get all orders](#get-all-orders)
+- [Get one order](#get-one-order)
+- [Quick check for changes](#quick-check-for-changes)
+- [Get all order lines in an order](#get-all-order-lines-in-an-order)
+- [Get one order line in an order](#get-one-order-line-in-an-order)
+- [Update an order](#update-an-order)
+- [Update an order line](#update-an-order-line)
+- [Replace an order](#replace-an-order)
+- [Replace an order line](#replace-an-order-line)
 
-Arguments for pagination and/or time based pagination are available.
+Appendix:
+- [Order data set](#order-data-set)
+- [Order line data set](#order-line-data-set)
+- [Order statuses](#order-statuses)
 
 
-## Arguments
+## Get all orders
+
+### Request
+
+Retrieve a list of orders by executing a GET request: `GET /api/v1/orders`.
+
+The following optional arguments are available:
 
 Name | Description | Type | Default
 ---- | ----------- | ---- | -------
-`limit` | The number of elements which are returned | `int` | `100`
+`limit` | The number of elements which shall be returned | `int` | `100`
 `offset` | The offset at which the returning array starts | `int` | `0`
-`since` | The earliest requested modified date | `int` | `null`
-`until` | The latest requested modified date | `int` | `null`
+`since` | The earliest requested modified date (Unix timestamp) | `int` | `null`
+`until` | The latest requested modified date (Unix timestamp) | `int` | `null`
+
+Note that the `limit` must not be used without setting the `offset`, too. If given as sole argument, it would be interpreted as an order number (see section [Get one order](#get-one-order)).
+
+### Response
+
+The response status code will be `200 OK` on success. The response body is a JSON object with an element `data`, which itself is an array of [orders](#order-data-set):
+
+```
+{"data":
+    [
+        {<order>},
+        …
+    ]
+}
+```
+
+If the given arguments are invalid, a `400 Bad Request` response will be sent, and the response body will be empty.
 
 
-## Fields
+## Get one order
 
-Name | Description | Type
----- | ----------- | ----
+### Request
+
+Retrieve one single order by executing a GET request: `GET /api/v1/orders/<order_no>`.
+
+### Response
+
+The response status code will be `200 OK` on success. The response body is a JSON object with an element `data`, which is an array with one element, namely an [order](#order-data-set):
+
+```
+{"data":
+    [
+        {<order>}
+    ]
+}
+```
+
+If no order exists to the given order number, a `404 Not Found` status is returned.
+
+
+## Quick check for changes
+
+### Request
+
+In order to make a quick check whether or not some database records have been updated recently, a HEAD request can be sent: `HEAD /api/v1/orders`.
+
+### Response
+
+The response header is identical to that returned by the [GET request](#get-all-orders), but the request body is omitted. This allows for a cheap check on the `Last-Modified` header field, in order to determine whether or not the data has been altered since the preceding check.
+
+
+## Get all order lines in an order
+
+### Request
+
+Retrieve the order lines in an order by executing a GET request: `GET /api/v1/orders/<order_no>/lines`.
+
+### Response
+
+The response code will be `200 OK` on success. The response body is a JSON object with an element `data`, which is an array of [order lines](#order-line-data-set).
+
+```
+{"data":
+    [
+        {<order_line>},
+        …
+    ]
+}
+```
+
+If no order exists to the given order number, a `404 Not Found` status is returned.
+
+
+## Get one order line in an order
+
+### Request
+
+Retrieve one order line in an order by executing a GET request: `GET /api/v1/orders/<order_no>/lines/<order_line_id>`.
+
+### Response
+
+The response code will be `200 OK` on success. The response body is a JSON object with an element `data`, which is an array with one element, namely an [order line](#order-line-data-set).
+
+```
+{"data":
+    [
+        {<order_line_object>}
+    ]
+}
+```
+
+If no order exists to the given order number, and/or no order line exists to the given order line ID, a `404 Not Found` status is returned.
+
+
+## Update an order
+
+### Request
+
+Update specific fields in an order by executing a PATCH request: `PATCH /api/v1/orders/<order_no>`. Send the new data as JSON object along with the request, e.g.: `{"sent":true,"sent_date":"2015-03-13"}`. For available fields see the [order data set](#order-data-set).
+
+### Response
+
+The response code will be `204 No Content` on success, and the response body will be empty. If no order exists to the given order number, a `404 Not Found` status is returned. If the request URI is malformed, a `400 Bad Request` status is returned. If the data provided in the request is not a valid JSON object, a `415 Unsupported Media Type` response will be sent.
+
+
+## Update an order line
+
+### Request
+
+Update specific fields in an order line by executing a PATCH request: `PATCH /api/v1/orders/<order_no>/lines/<order_line_id>`. Send the new data as JSON object along with the request, e.g.: `{"sent":true,"sent_date":"2015-03-13","tracking_number":654321}`. For available fields see the [order line data set](#order-line-data-set).
+
+Note that changing attributes has to be done via the `unique_product_id` field. The `attributes` will automatically be altered accordingly. Setting the `attributes` manually in the input data has no effects.
+
+### Response
+
+The response code will be `204 No Content` on success, and the response body will be empty. If no order exists to the given order number, and/or no order line exists to the given order line ID, a `404 Not Found` status is returned. If the request URI is malformed, a `400 Bad Request` status is returned. If the data provided in the request is not a valid JSON object, a `415 Unsupported Media Type` response will be sent.
+
+
+## Replace an order
+
+### Request
+
+Replace a complete order by executing a PUT request: `PUT /api/v1/orders/<order_no>`. Send the new data as JSON object along with the request. Each of an [order’s](#order-data-set) fields must be present.
+
+### Response
+
+The response code will be `204 No Content` on success, and the response body will be empty. If no order exists to the given order number, a `404 Not Found` status is returned. If the request URI is malformed, a `400 Bad Request` status is returned.
+
+
+## Replace an order line
+
+### Request
+
+Replace a complete order line by executing a PUT request: `PUT /api/v1/orders/<order_no>/lines/<order_line_id>`. Send the new data as JSON object along with the request. Each of an [order line’s](#order-line-data-set) fields must be present.
+
+Note that changing attributes has to be done via the `unique_product_id` field. The `attributes` will automatically be altered accordingly. Setting the `attributes` manually in the input data has no effects.
+
+### Response
+
+The response code will be `204 No Content` on success, and the response body will be empty. If no order exists to the given order number, and/or no order line exists to the given order line ID, a `404 Not Found` status is returned. If the request URI ist malformed, a `400 Bad Request` status is returned.
+
+
+# Appendix
+
+## Order data set
+
+Field name | Description | Type
+---------- | ----------- | ----
 `order_no` | The order number | `string`
 `customer_id` | The ID of the customer who has placed this order | `int`
 `customer_comment` | The comment the customer has attached to the order | `string`
-`status` | The order status. `"received"`, `"in process"` or `"sent"` | `string`
+`status` | The order status (see the available [order statuses](#order-statuses)) | `string`
 `order_date` | The date the order was placed. Format YYYY-MM-DD | `string`
 `order_time` | The time the order was placed. Format HH:MM:SS (24-hour notation) | `string`
 `sent_date` | The date the order was sent. Format YYYY-MM-DD | `string`
@@ -52,46 +212,43 @@ Name | Description | Type
 `modified_on` | The timestamp when this order has been modified the last time | `string`
 
 
+## Order line data set
+
+Field name | Description | Type
+---------- | ----------- | ----
+`id` | The order line ID | `int`
+`order_no` | The number of the order this order line is contained in | `int`
+`product_id` | The product ID. All variants (i.e. attribute combinations) share the same *product ID.* | `int`
+`unique_product_id` | The unique product ID. Each variant (i.e. attribute combination) is determined by a distinct *unique product ID.*
+`product_name` | The product name | `string`
+`quantity` | The quantity that has been ordered – the number of items, amounts, lengths … | `float`
+`unit_price` | The price for one item or one unit | `float`
+`sent` | Whether or not this order line has been sent | `bool`
+`quantity_sent` | The quantity that actually has been sent | `float`
+`sent_date` | The date when this order line has been sent. Format YYYY-MM-DD | `string`
+`tracking_number` | The tracking number for the shipment which contains this order line | `string`
+`vat` | The VAT percentage, 2 decimals | `float`
+`blocked` | Whether or not the order line is blocked | `bool`
+`extra_field` | Extra information about the product | `string`
+`extra_price` | The amount of possible extra costs, 2 decimals | `float`
+`discount` | The absolute amount of discount, 2 decimals | `float`
+`total_amount_gross` | The gross total amount this order line costs, 2 decimals | `float`
+`total_vat` | The total VAT amount for this order line, 2 decimals | `float`
+`attributes` | An associative array of attributes with the attribute name as key and the actual quality as value. E.g. `{"Size": "M", "Colour": "Black"}` | `object`
 
 
-## Edge points
+## Order statuses
 
+The [order](#order-data-set) contains a `status` field which can attain the following values:
 
-### `order_lines`
-
-
-Order lines contained in this order
-
-Each order line specifies a bought product. It contains the following fields: 
-
-- `id` (the order line ID) 
-
-- `product_id` (the product ID) 
-
-- `product_name` (the product name) 
-
-- `quantity` (how many products of this type have been ordered) 
-
-- `piece_price` (the price for one product) 
-
-- `sent` (whether or not this order line has been sent) 
-
-- `sent_date` (when this order line has been sent, YYYY-MM-DD) 
-
-- `tracking_number` (the tracking number for the shipment which contains this order line) 
-
-- `vat` (the VAT percentage, 2 decimals) 
-
-- `blocked` (whether or not the order line is blocked) 
-
-- `extra_field` (extra information about the product) 
-
-- `extra_price` (the amount of poss. extra costs, 2 decimals) 
-
-- `discount` (the amount of discount, 2 decimals) 
-
-- `total_amount_gross` (the gross total amount this order line costs, 2 decimals) 
-
-- `total_vat` (the total VAT amount for this order line, 2 decimals) 
-
-- `attributes` (array of attributes; the attribute name as key, the actual quality as value; e.g. `[[Size] => 'M', [Colour] => 'Black']`)
+Name             | Description
+---------------- | -----------------------------------------------------------------
+`received`       | The order has been received.
+`in process`     | The order has been accepted and is awaiting to be processed.
+`collecting`     | The items are being collected and the package is being packed.
+`intermitted`    | The processing of the order is temporarily paused.
+`sent`           | The package has been sent.
+`sent with rest` | The package has been sent but does not contain all ordered items.
+`delivered`      | The package has been delivered to the customer.
+`cancelled`      | The order has been cancelled by the customer.
+`rejected`       | The order has been rejected by the shop.
