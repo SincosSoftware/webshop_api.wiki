@@ -73,9 +73,9 @@ $ curl 'https://example.com/api/v1'
 
 | Name  | Description  |
 | ------------ |---------------|
-| [customers](../customers) | Registered customers |
-| [orders](../orders)       | Orders, purchases everything related        |
-| [products](../products)   | The webshop’s products  |
+| [customers](https://github.com/SincosSoftware/webshop_api/wiki/customers) | Registered customers |
+| [orders](https://github.com/SincosSoftware/webshop_api/wiki/orders)       | Orders, purchases everything related |
+| [products](https://github.com/SincosSoftware/webshop_api/wiki/products)   | The webshop’s products |
 
 ## Pagination
 
