@@ -4,7 +4,7 @@ The API is the primay way to get data out of a 24Nettbutikk webshop.
 There are 3 models currently available through the API: orders, products and customers.
 
 ## Sandbox
-There's a playground setup here: http://24demo3.24nb2.srv.ip.no/api/v1?access_token=193fe10a5d82db1ade9f90845f6fca84756c393b
+There's a playground setup here: http://api-demo.24nb.no/api/v1?access_token=193fe10a5d82db1ade9f90845f6fca84756c393b
 JSFiddle: http://jsfiddle.net/wy1tdfeb/21/
 
 ## Basics
