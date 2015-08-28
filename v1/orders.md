@@ -129,7 +129,7 @@ If no order exists to the given order number, and/or no order line exists to the
 
 ### Request
 
-Update specific fields in an order by executing a PATCH request: `PATCH /api/v1/orders/<order_no>`. Send the new data as JSON object along with the request, e.g.: `{"sent":true,"sent_date":"2015-03-13"}`. For available fields see the [order data set](#order-data-set).
+Update specific fields in an order by executing a PATCH request: `PATCH /api/v1/orders/<order_no>`. Send the new data as JSON object along with the request, e.g.: `{"status":"sent","sent_date":"2015-03-13"}`. For available fields see the [order data set](#order-data-set).
 
 ### Response
 
