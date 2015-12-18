@@ -3,6 +3,7 @@
 ## Table of contents
 - [Get all products](#get-all-products)
 - [Get one product](#get-one-product)
+- [Get one product by filter](#get-one-product-by-filter)
 - [Get a product image](#get-a-product-image)
 - [Quick check for changes](#quick-check-for-changes)
 - [Insert a product](#insert-a-product)
@@ -95,6 +96,32 @@ The response status code will be `200 OK` on success. The response body is a JSO
 `400 Bad Request` is returned if the request URI contains too many or malformed segments.
 
 `404 Not Found` is returned if the product ID does not exist.
+
+
+
+## Get one product by filter
+
+### Request
+
+Retrieve a product by its article number or EAN code by adding the filter as query parameter to the GET request URL: `GET /api/v1/products?filter[<filter_field>]=<filter_value>`. Replace `<filter_field>` with either `article_no` or `ean_code`, and `<filter_value>` with the respective article number or EAN code you want to search for.
+
+You may use other query parameters (eg. `flat`) as usual, in addition to the filter.
+
+Note that this function returns at most one product. If multiple products should share the same article number (or EAN code, respectively), the API will respond with a `404` error.
+
+
+### Response
+
+#### Success
+
+On success, the status code is `200 OK`. The response body is a JSON object with an element `data`, which is an array with one element, namely a [product](#product-resource) (see section [Get one product](#get-one-product)).
+
+
+#### Failure
+
+`400 Bad Request` is returned if the request URI contains too many or malformed segments.
+
+`404 Not Found` is returned if zero or more than one product with appropriate data are found.
 
 
 
