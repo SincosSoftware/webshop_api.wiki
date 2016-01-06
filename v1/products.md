@@ -162,7 +162,7 @@ The response header is identical to that returned by the respective GET requests
 
 ### Request
 
-Create a new product in the webshop by executing a POST request: `POST /api/v1/products`. Enclose the product details as JSON object in the request message body. For available fields see the [product resource](#product-resource).
+Create a new product in the webshop by executing a POST request: `POST /api/v1/products`. Enclose the product details as JSON object in the request message body. For available fields see the [product resource](#product-resource). Note that a product must belong to a category, so the `category` field is mandatory.
 
 *Note:* This function behaves as if the parameter `flat` was implicitly set to `true`, i.e. each product resource denotes a *variant* of a superordinate “main” product.
 
