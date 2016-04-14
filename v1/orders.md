@@ -12,9 +12,10 @@
 - [Replace an order line](#replace-an-order-line)
 
 Appendix:
-- [Order data set](#order-data-set)
-- [Order line data set](#order-line-data-set)
+- [Order resource](#order-resource)
+- [Order line resource](#order-line-resource)
 - [Order statuses](#order-statuses)
+- [Payment methods](#payment-methods)
 
 
 ## Get all orders
@@ -36,7 +37,7 @@ Note that the `limit` must not be used without setting the `offset`, too. If giv
 
 ### Response
 
-The response status code will be `200 OK` on success. The response body is a JSON object with an element `data`, which itself is an array of [orders](#order-data-set):
+The response status code will be `200 OK` on success. The response body is a JSON object with an element `data`, which itself is an array of [orders](#order-resource):
 
 ```
 {"data":
@@ -58,7 +59,7 @@ Retrieve one single order by executing a GET request: `GET /api/v1/orders/<order
 
 ### Response
 
-The response status code will be `200 OK` on success. The response body is a JSON object with an element `data`, which is an array with one element, namely an [order](#order-data-set):
+The response status code will be `200 OK` on success. The response body is a JSON object with an element `data`, which is an array with one element, namely an [order](#order-resource):
 
 ```
 {"data":
@@ -90,7 +91,7 @@ Retrieve the order lines in an order by executing a GET request: `GET /api/v1/or
 
 ### Response
 
-The response code will be `200 OK` on success. The response body is a JSON object with an element `data`, which is an array of [order lines](#order-line-data-set).
+The response code will be `200 OK` on success. The response body is a JSON object with an element `data`, which is an array of [order lines](#order-line-resource).
 
 ```
 {"data":
@@ -112,7 +113,7 @@ Retrieve one order line in an order by executing a GET request: `GET /api/v1/ord
 
 ### Response
 
-The response code will be `200 OK` on success. The response body is a JSON object with an element `data`, which is an array with one element, namely an [order line](#order-line-data-set).
+The response code will be `200 OK` on success. The response body is a JSON object with an element `data`, which is an array with one element, namely an [order line](#order-line-resource).
 
 ```
 {"data":
@@ -129,7 +130,14 @@ If no order exists to the given order number, and/or no order line exists to the
 
 ### Request
 
-Update specific fields in an order by executing a PATCH request: `PATCH /api/v1/orders/<order_no>`. Send the new data as JSON object along with the request, e.g.: `{"status":"sent","sent_date":"2015-03-13"}`. For available fields see the [order data set](#order-data-set).
+Update specific fields in an order by executing a PATCH request: `PATCH /api/v1/orders/<order_no>`. Send the new data as JSON object along with the request, e.g.: `{"status":"sent","sent_date":"2015-03-13"}`. For available fields see the [order resource](#order-resource).
+
+Note that setting the order `status` to either `"sent"` or `"sent with rest"` will *always* trigger the sending of a delivery confirmation PDF to the customer. Please make sure that you update all order lines *before* setting the order `status`. Otherwise, the delivery confirmation will contain erroneous information.
+
+The payment method is set by either handing over its ID (field `payment_method_id`) or plain text value (field `payment_method`, evaluated case-insensitively). If both fields are given, the ID overrides the plain text. See the list of default [payment methods](#payment-methods), but note that each shop might add its own.
+
+The `shipping_method` must be set via the ID. The related plain text `shipping_method_text` is ignored.
+
 
 ### Response
 
@@ -140,7 +148,7 @@ The response code will be `204 No Content` on success, and the response body wil
 
 ### Request
 
-Update specific fields in an order line by executing a PATCH request: `PATCH /api/v1/orders/<order_no>/lines/<order_line_id>`. Send the new data as JSON object along with the request, e.g.: `{"sent":true,"sent_date":"2015-03-13","tracking_number":654321}`. For available fields see the [order line data set](#order-line-data-set).
+Update specific fields in an order line by executing a PATCH request: `PATCH /api/v1/orders/<order_no>/lines/<order_line_id>`. Send the new data as JSON object along with the request, e.g.: `{"sent":true,"sent_date":"2015-03-13","tracking_number":654321}`. For available fields see the [order line resource](#order-line-resource).
 
 Note that changing attributes has to be done via the `unique_product_id` field. The `attributes` will automatically be altered accordingly. Setting the `attributes` manually in the input data has no effects.
 
@@ -153,7 +161,14 @@ The response code will be `204 No Content` on success, and the response body wil
 
 ### Request
 
-Replace a complete order by executing a PUT request: `PUT /api/v1/orders/<order_no>`. Send the new data as JSON object along with the request. Each of an [order’s](#order-data-set) fields must be present.
+Replace a complete order by executing a PUT request: `PUT /api/v1/orders/<order_no>`. Send the new data as JSON object along with the request. Each of an [order’s](#order-resource) fields must be present.
+
+Note that setting the order `status` to either `"sent"` or `"sent with rest"` will *always* trigger the sending of a delivery confirmation PDF to the customer. Please make sure that you update all order lines *before* setting the order `status`. Otherwise, the delivery confirmation will contain erroneous information.
+
+The payment method is set by either handing over its ID (field `payment_method_id`) or plain text value (field `payment_method`, evaluated case-insensitively). If both fields are given, the ID overrides the plain text. See the list of default [payment methods](#payment-methods), but note that each shop might add its own.
+
+The `shipping_method` must be set via the ID. The related plain text `shipping_method_text` is ignored.
+
 
 ### Response
 
@@ -164,7 +179,7 @@ The response code will be `204 No Content` on success, and the response body wil
 
 ### Request
 
-Replace a complete order line by executing a PUT request: `PUT /api/v1/orders/<order_no>/lines/<order_line_id>`. Send the new data as JSON object along with the request. Each of an [order line’s](#order-line-data-set) fields must be present.
+Replace a complete order line by executing a PUT request: `PUT /api/v1/orders/<order_no>/lines/<order_line_id>`. Send the new data as JSON object along with the request. Each of an [order line’s](#order-line-resource) fields must be present.
 
 Note that changing attributes has to be done via the `unique_product_id` field. The `attributes` will automatically be altered accordingly. Setting the `attributes` manually in the input data has no effects.
 
@@ -175,7 +190,7 @@ The response code will be `204 No Content` on success, and the response body wil
 
 # Appendix
 
-## Order data set
+## Order resource
 
 Field name | Description | Type
 ---------- | ----------- | ----
@@ -186,8 +201,11 @@ Field name | Description | Type
 `order_date` | The date the order was placed. Format YYYY-MM-DD | `string`
 `order_time` | The time the order was placed. Format HH:MM:SS (24-hour notation) | `string`
 `sent_date` | The date the order was sent. Format YYYY-MM-DD | `string`
+`payment_method_id` | The ID of the payment method | `int`
 `payment_method` | The payment method. Norwegian names, customised to Norwegian circumstances | `string`
 `payment_addition` | The amount of an addition to the payment. Two decimals precision | `float`
+`shipping_method` | The shipping method ID | `int`
+`shipping_method_text` | The shipping method as plain text. May be defined and altered by the shop owner | `string`
 `shipping_costs` | The shipping costs. Two decimals precision | `float`
 `shipping_svalbard` | The costs for shipping to Svalbard. Two decimals precision | `float`
 `vat` | The percentage of value added tax. Two decimals precision | `float`
@@ -212,7 +230,7 @@ Field name | Description | Type
 `modified_on` | The timestamp when this order has been modified the last time | `string`
 
 
-## Order line data set
+## Order line resource
 
 Field name | Description | Type
 ---------- | ----------- | ----
@@ -239,7 +257,7 @@ Field name | Description | Type
 
 ## Order statuses
 
-The [order](#order-data-set) contains a `status` field which can attain the following values:
+The [order](#order-resource) contains a `status` field which can attain the following values:
 
 Name             | Description
 ---------------- | -----------------------------------------------------------------
@@ -252,3 +270,30 @@ Name             | Description
 `delivered`      | The package has been delivered to the customer.
 `cancelled`      | The order has been cancelled by the customer.
 `rejected`       | The order has been rejected by the shop.
+
+
+## Payment methods
+
+The following payment methods are defined per default. Note that each shop may extend this list with custom payment methods.
+
+ ID | Plain text
+--: | -------------------------------------------------
+  1 | `Postoppkrav`
+  2 | `PayPal - Visa/MasterCard`
+  3 | `DIBS Visa / MasterCard`
+  4 | `Forskuddsbetaling`
+  5 | `Faktura Bedrift - 14 dager, sendes via brevpost`
+  7 | `Gavekort`
+  9 | `NETS Netaxept - Visa/MasterCard`
+ 10 | ` PayEx - Visa/MasterCard`
+ 12 | `Klarna - Faktura per 14 dager`
+ 13 | `Klarna - delbetaling`
+ 18 | `DIBS Visa / MasterCard`
+ 21 | `DIBS Kort`
+ 22 | `Klarna Checkout`
+ 23 | `Klarna - Delbetaling / Faktura`
+ 24 | `Paypal`
+ 25 | `Svea Webpay Visa`
+ 26 | `Svea Webpay Faktura`
+ 27 | `Svea Webpay Delbetaling`
+ 28 | `DIBS Faktura`
