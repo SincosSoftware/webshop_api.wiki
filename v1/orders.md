@@ -14,6 +14,7 @@
 Appendix:
 - [Order resource](#order-resource)
 - [Order line resource](#order-line-resource)
+- [Gift card usage resource](#gift-card-use-resource)
 - [Order statuses](#order-statuses)
 - [Payment methods](#payment-methods)
 
@@ -228,8 +229,8 @@ Field name | Description | Type
 `total_amount_gross` | The gross total amount of the order. Two decimals precision | `float`
 `total_vat` | The total value added tax due. Two decimals precision | `float`
 `modified_on` | The timestamp when this order has been modified the last time | `string`
-`order_lines` | An array of [OrderLine]((https://github.com/SincosSoftware/webshop_api/wiki/orders#order-line-resource)) items belonging to this order | `array`
-`used_gift_cards` | An array of [GiftCard]((https://github.com/SincosSoftware/webshop_api/wiki/orders#gift-card-resource)) items used to pay for this order, if any exist. Note that when gift cards are used, the `total_amount_gross` of the order is reduced with the same amount as is spent from the gift card. An order paid entirely by gift card(s) will have a `total_amount_gross` of 0.| `array`
+`order_lines` | An array of [OrderLine](#order-line-resource) items belonging to this order | `array`
+`used_gift_cards` | An array of [gift card use](#gift-card-use-resource) items used to pay for this order, if any exist. Note that when gift cards are used, the `total_amount_gross` of the order is reduced with the same amount as is spent from the gift card. Consequently, an order paid entirely by gift card(s) will have a `total_amount_gross` of 0.| `array`
 
 
 ## Order line resource
@@ -256,7 +257,7 @@ Field name | Description | Type
 `total_vat` | The total VAT amount for this order line, 2 decimals | `float`
 `attributes` | An associative array of attributes with the attribute name as key and the actual quality as value. E.g. `{"Size": "M", "Colour": "Black"}` | `object`
 
-## Gift card resource
+## Gift card use resource
 
 Field name | Description | Type
 ---------- | ----------- | ----
