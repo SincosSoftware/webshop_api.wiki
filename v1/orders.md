@@ -16,6 +16,7 @@ Appendix:
 - [Order line resource](#order-line-resource)
 - [Gift card usage resource](#gift-card-use-resource)
 - [Order statuses](#order-statuses)
+- [Fraud statuses)(#fraud-statuses)
 - [Payment methods](#payment-methods)
 
 
