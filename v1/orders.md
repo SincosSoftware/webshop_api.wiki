@@ -290,13 +290,14 @@ Name             | Description
 
 ## Fraud statuses
 
-The [order](#order-resource) contains a `fraud_status` field which can attain the following values:
+The [order](#order-resource) contains a `fraud_status` field which can contain one of the following values:
 
 Name             | Description
 ---------------- | -----------------------------------------------------------------
 `ACCEPTED`       | The order has passed fraud check, and is ready to be fulfilled.
 `PENDING`        | The order is being manually verified and is locked from being fulfilled.
 `REJECTED`       | The order has been rejected, and cannot be fulfilled.
+`null`			 | The order is not subject to fraud checks and can be fulfilled.
 
 
 ## Payment methods
