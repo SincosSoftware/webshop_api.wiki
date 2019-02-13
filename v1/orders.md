@@ -199,6 +199,7 @@ Field name | Description | Type
 `customer_id` | The ID of the customer who has placed this order | `int`
 `customer_comment` | The comment the customer has attached to the order | `string`
 `status` | The order status (see the available [order statuses](#order-statuses)) | `string`
+`fraud_status` | The order fraud status (see the available [fraud statuses](#fraud-statuses)) | `string`
 `order_date` | The date the order was placed. Format YYYY-MM-DD | `string`
 `order_time` | The time the order was placed. Format HH:MM:SS (24-hour notation) | `string`
 `sent_date` | The date the order was sent. Format YYYY-MM-DD | `string`
@@ -282,6 +283,16 @@ Name             | Description
 `delivered`      | The package has been delivered to the customer.
 `cancelled`      | The order has been cancelled by the customer.
 `rejected`       | The order has been rejected by the shop.
+
+## Fraud statuses
+
+The [order](#order-resource) contains a `fraud_status` field which can attain the following values:
+
+Name             | Description
+---------------- | -----------------------------------------------------------------
+`ACCEPTED`       | The order has passed fraud check, and is ready to be fulfilled.
+`PENDING`        | The order is being manually verified and is locked from being fulfilled.
+`REJECTED`       | The order has been rejected, and cannot be fulfilled.
 
 
 ## Payment methods
