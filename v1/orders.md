@@ -135,6 +135,8 @@ Update specific fields in an order by executing a PATCH request: `PATCH /api/v1/
 
 Note that setting the order `status` to either `"sent"` or `"sent with rest"` will *always* trigger the sending of a delivery confirmation PDF to the customer. Please make sure that you update all order lines *before* setting the order `status`. Otherwise, the delivery confirmation will contain erroneous information.
 
+Also note that if the order has a `fraud_status` equal to either `PENDING` or `REJECTED`, you will not be able to perform any PUT or PATCH requests towards the order.
+
 The payment method is set by either handing over its ID (field `payment_method_id`) or plain text value (field `payment_method`, evaluated case-insensitively). If both fields are given, the ID overrides the plain text. See the list of default [payment methods](#payment-methods), but note that each shop might add its own.
 
 The `shipping_method` must be set via the ID. The related plain text `shipping_method_text` is ignored.
@@ -152,6 +154,8 @@ The response code will be `204 No Content` on success, and the response body wil
 Update specific fields in an order line by executing a PATCH request: `PATCH /api/v1/orders/<order_no>/lines/<order_line_id>`. Send the new data as JSON object along with the request, e.g.: `{"sent":true,"sent_date":"2015-03-13","tracking_number":654321}`. For available fields see the [order line resource](#order-line-resource).
 
 Note that changing attributes has to be done via the `unique_product_id` field. The `attributes` will automatically be altered accordingly. Setting the `attributes` manually in the input data has no effects.
+
+Also note that if the order has a `fraud_status` equal to either `PENDING` or `REJECTED`, you will not be able to perform any PUT or PATCH requests towards the order.
 
 ### Response
 
