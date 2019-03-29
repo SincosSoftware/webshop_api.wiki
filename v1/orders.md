@@ -281,13 +281,15 @@ Name             | Description
 ---------------- | -----------------------------------------------------------------
 `received`       | The order has been received.
 `in process`     | The order has been accepted and is awaiting to be processed.
-`collecting`     | The items are being collected and the package is being packed.
-`intermitted`    | The processing of the order is temporarily paused.
+`collecting`     | *The items are being collected and the package is being packed.
+`intermitted`    | *The processing of the order is temporarily paused.
 `sent`           | The package has been sent.
 `sent with rest` | The package has been sent but does not contain all ordered items.
-`delivered`      | The package has been delivered to the customer.
-`cancelled`      | The order has been cancelled by the customer.
-`rejected`       | The order has been rejected by the shop.
+`delivered`      | *The package has been delivered to the customer.
+`cancelled`      | *The order has been cancelled by the customer.
+`rejected`       | *The order has been rejected by the shop.
+
+* = In order to use these statuses, 24Nettbutikk has to enable them in the store. Contact us at post@24nettbutikk.no in order to enable them.
 
 ## Fraud statuses
 
