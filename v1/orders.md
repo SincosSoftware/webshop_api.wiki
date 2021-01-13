@@ -203,7 +203,7 @@ To fullfill/ partially fullfill an order, send a PATCH request to `PATCH /api/v1
 **NOTE:** Fullfilling an order will trigger all integrations associated with the store and their order flow. This includes payment and printing of labels/documents via SmartPrint. 
 
 The JSON object structure:
-* OrderItemIds Required **Array** of **OrderItem ids**.
+* orderItemIds Required **Array** of **OrderItem ids**.
 * consignmentId **String**
 * trackingUrl **String**
 * labelUrl **String**
