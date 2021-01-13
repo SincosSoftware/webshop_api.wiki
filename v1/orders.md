@@ -10,6 +10,7 @@
 - [Update an order line](#update-an-order-line)
 - [Replace an order](#replace-an-order)
 - [Replace an order line](#replace-an-order-line)
+- [Fullfill an order/ order line](#fullfill-an-orderorder-lines)
 
 Appendix:
 - [Order resource](#order-resource)
@@ -193,6 +194,37 @@ Note that changing attributes has to be done via the `unique_product_id` field. 
 
 The response code will be `204 No Content` on success, and the response body will be empty. If no order exists to the given order number, and/or no order line exists to the given order line ID, a `404 Not Found` status is returned. If the request URI ist malformed, a `400 Bad Request` status is returned.
 
+## Fullfill an order/order lines
+
+### Request
+
+To fullfill/ partially fullfill an order, send a PATCH request to `PATCH /api/v1/orders/send`. The request must also contain a JSON object containing an array of order line IDs and potential tracking information. All order line IDs in the request must belong to the same order. This endpoint does not allow for fullfulling multiple different orders. 
+
+**NOTE:** Fullfilling an order will trigger all integrations associated with the store and their order flow. This includes payment and printing of labels/documents via SmartPrint. 
+
+The JSON object structure:
+* OrderItemIds Required **Array** of **OrderItem ids**.
+* consignmentId **String**
+* trackingUrl **String**
+* labelUrl **String**
+
+Example:
+```
+{
+	"orderItemIds": [
+		101,
+		102,
+		103,
+	],
+	"consignmentId": "abc123",
+	"trackingUrl": "https://example.com/abc123",
+	"labelUrl": "https://example.com/label.pdf"
+}
+```
+
+### Response
+
+The response code will be `204 No Content` on success, and the response body will be empty. On error, the response will either result in 404 Not Found, or a JSON response with a message.
 
 # Appendix
 
