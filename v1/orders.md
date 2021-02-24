@@ -266,6 +266,7 @@ Field name | Description | Type
 `exchange_rate` | The exchange rate of the order’s currency in relation to NOK, at the time the order was placed. Two decimals precision | `float`
 `total_amount_gross` | The gross total amount of the order. Two decimals precision | `float`
 `total_vat` | The total value added tax due. Two decimals precision | `float`
+`pickuppoint` | A JSON representation of the chosen customer chosen pickup point. | `string`
 `modified_on` | The timestamp when this order has been modified the last time | `string`
 `order_lines` | An array of [order line](#order-line-resource) items belonging to this order | `array`
 `used_gift_cards` | An array of [gift card use](#gift-card-use-resource) items used to pay for this order, if any exist. Note that when gift cards are used, the `total_amount_gross` of the order is reduced with the same amount as is spent from the gift card. Consequently, an order paid entirely by gift card(s) will have a `total_amount_gross` of 0.| `array`
