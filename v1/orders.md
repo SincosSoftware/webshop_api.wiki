@@ -246,7 +246,7 @@ Example:
 }
 ```
 
-Given the example above, assuming the orderline with an ID of 1000 has a quantity of 3, this will set the quantity of order line 1000 to 1, and create two new orderlines, each with a quantity of 1.
+Given the example above, assuming the orderline with an ID of 1000 has a quantity of 4, this will set the quantity of order line 1000 to 2, and create two new orderlines, each with a quantity of 1.
 
 ### Response
 
