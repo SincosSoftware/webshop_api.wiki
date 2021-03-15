@@ -10,7 +10,9 @@
 - [Update an order line](#update-an-order-line)
 - [Replace an order](#replace-an-order)
 - [Replace an order line](#replace-an-order-line)
+- [Replace an order line](#replace-an-order-line)
 - [Fullfill an order/ order line](#fullfill-an-orderorder-lines)
+- [Split an order line](#split-an-order-line)
 
 Appendix:
 - [Order resource](#order-resource)
@@ -221,6 +223,30 @@ Example:
 	"labelUrl": "https://example.com/label.pdf"
 }
 ```
+
+### Response
+
+The response code will be `204 No Content` on success, and the response body will be empty. On error, the response will either result in 404 Not Found, or a JSON response with a message.
+
+## Split an order line
+
+To split an order line, send `PATCH /api/v1/orders/orderline/lines/split`. The request must have a JSON object consisting of the ID of the order line you wish to split, and the quantity you wish to split from the original.
+
+Example:
+```
+{
+	"orderItems": [
+        {
+            "1000": 1
+        },
+        {
+            "1000": 1
+        }
+    ]
+}
+```
+
+Given the example above, assuming the orderline with an ID of 1000 has a quantity of 3, this will set the quantity of order line 1000 to 1, and create two new orderlines, each with a quantity of 1.
 
 ### Response
 
